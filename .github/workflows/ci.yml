@@ -1,0 +1,22 @@
+name: CI Pipeline (Test & Build)
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check HTML File Exists
+        run: |
+          if [ ! -f "index.html" ]; then
+            echo "Error: index.html is missing!"
+            exit 1
+          fi
+
+      - name: Test Docker Build
+        run: docker build -t test-image:latest .
